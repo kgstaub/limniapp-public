@@ -1,7 +1,10 @@
 """Texts of the Impressum, privacy policy and EULA. Each page is a title and
-sections of (heading, paragraphs). {mail} becomes the contact link."""
+sections of (heading, paragraphs). {mail} becomes the contact link,
+{address} the name and postal address."""
 
 MAIL = "info@limni.app"
+ADDRESS = ["Kenneth Staub", "Nidermatt 23B", "6424 Lauerz"]
+COUNTRY = {"en": "Switzerland", "de": "Schweiz", "fr": "Suisse", "it": "Svizzera"}
 UPDATED = {"en": "Last updated: 23 December 2026", "de": "Stand: 23. Dezember 2026",
            "fr": "Dernière mise à jour : 23 décembre 2026", "it": "Ultimo aggiornamento: 23 dicembre 2026"}
 APPLE_EULA = "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
@@ -9,25 +12,26 @@ APPLE_EULA = "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
 LEGAL = {
 "impressum": {
 "en": ("Impressum", [
-  ("Contact", ["Limni", "Email: {mail}"]),
+  ("Contact", ["{address}", "Email: {mail}"]),
   ("Data sources", ["Water data: Federal Office for the Environment (FOEN).", "Weather data: Federal Office of Meteorology and Climatology MeteoSwiss.", "Limni is not an official app of either office."]),
   ("Liability", ["The content of this site and the app is provided with care, but without any guarantee that it is correct, complete or up to date. In an emergency, always follow the instructions of the authorities.", "We are not responsible for the content of linked sites."])]),
 "de": ("Impressum", [
-  ("Kontakt", ["Limni", "E-Mail: {mail}"]),
+  ("Kontakt", ["{address}", "E-Mail: {mail}"]),
   ("Datenquellen", ["Wasserdaten: Bundesamt für Umwelt (BAFU).", "Wetterdaten: Bundesamt für Meteorologie und Klimatologie MeteoSchweiz.", "Limni ist keine offizielle App dieser Ämter."]),
   ("Haftung", ["Die Inhalte dieser Website und der App werden sorgfältig bereitgestellt, jedoch ohne Gewähr für Richtigkeit, Vollständigkeit und Aktualität. Befolge im Notfall immer die Anweisungen der Behörden.", "Für die Inhalte verlinkter Websites sind wir nicht verantwortlich."])]),
 "fr": ("Mentions légales", [
-  ("Contact", ["Limni", "E-mail : {mail}"]),
+  ("Contact", ["{address}", "E-mail : {mail}"]),
   ("Sources des données", ["Données hydrologiques : Office fédéral de l’environnement (OFEV).", "Données météo : Office fédéral de météorologie et de climatologie MétéoSuisse.", "Limni n’est pas une app officielle de ces offices."]),
   ("Responsabilité", ["Le contenu de ce site et de l’app est fourni avec soin, mais sans garantie d’exactitude, d’exhaustivité ou d’actualité. En cas d’urgence, suivez toujours les consignes des autorités.", "Nous ne sommes pas responsables du contenu des sites liés."])]),
 "it": ("Impressum", [
-  ("Contatto", ["Limni", "E-mail: {mail}"]),
+  ("Contatto", ["{address}", "E-mail: {mail}"]),
   ("Fonti dei dati", ["Dati idrologici: Ufficio federale dell’ambiente (UFAM).", "Dati meteo: Ufficio federale di meteorologia e climatologia MeteoSvizzera.", "Limni non è un’app ufficiale di questi uffici."]),
   ("Responsabilità", ["I contenuti di questo sito e dell’app sono forniti con cura, ma senza garanzia di correttezza, completezza o attualità. In caso di emergenza, segui sempre le istruzioni delle autorità.", "Non siamo responsabili dei contenuti dei siti collegati."])])},
 
 "privacy": {
 "en": ("Privacy Policy", [
   ("In short", ["Limni needs no account, shows no ads and does not track you. We do not sell your data. Questions: {mail}"]),
+  ("Who is responsible", ["Responsible for data processing in the app and on this website:", "{address}"]),
   ("On your device", ["Your lakes and rivers, flood levels and alarms are stored on your device and shown on your Apple Watch if you use one."]),
   ("Notifications", ["If you allow notifications, the app sends our server what it needs to warn you: a push token from Apple, whether critical alerts are allowed, and for each lake or river you monitor its station, the name you gave it, your flood level, warning time and alarms. We store no name, email address or location.", "This data is deleted when the app has not contacted our server for 60 days, for example after you delete it. If you remove a lake or river in the app, its data is removed from the server too. Notifications are delivered by Apple."]),
   ("Location", ["If you allow it, the app uses your location to show you on the map and to list stations near you. It is used on your device and not sent to us."]),
@@ -37,6 +41,7 @@ LEGAL = {
   ("Your rights", ["You can ask us for information about your data, or to correct or delete it: {mail}"])]),
 "de": ("Datenschutzerklärung", [
   ("Kurz gesagt", ["Limni braucht kein Konto, zeigt keine Werbung und verfolgt dich nicht. Wir verkaufen deine Daten nicht. Fragen: {mail}"]),
+  ("Verantwortlich", ["Verantwortlich für die Datenbearbeitung in der App und auf dieser Website:", "{address}"]),
   ("Auf deinem Gerät", ["Deine Gewässer, Hochwassergrenzen und Alarme sind auf deinem Gerät gespeichert und werden auf deiner Apple Watch angezeigt, falls du eine verwendest."]),
   ("Mitteilungen", ["Wenn du Mitteilungen erlaubst, sendet die App unserem Server, was er braucht, um dich zu warnen: ein Push-Token von Apple, ob kritische Hinweise erlaubt sind, und für jedes beobachtete Gewässer die Station, den von dir vergebenen Namen, deine Hochwassergrenze, die Vorwarnzeit und die Alarme. Wir speichern weder deinen Namen noch deine E-Mail-Adresse oder deinen Standort.", "Diese Daten werden gelöscht, wenn sich die App 60 Tage lang nicht bei unserem Server gemeldet hat, zum Beispiel nachdem du sie gelöscht hast. Entfernst du ein Gewässer in der App, werden seine Daten auch auf dem Server entfernt. Mitteilungen werden von Apple zugestellt."]),
   ("Standort", ["Wenn du es erlaubst, zeigt dich die App auf der Karte und listet Stationen in deiner Nähe auf. Der Standort wird auf deinem Gerät verwendet und nicht an uns gesendet."]),
@@ -46,6 +51,7 @@ LEGAL = {
   ("Deine Rechte", ["Du kannst Auskunft über deine Daten verlangen oder sie berichtigen oder löschen lassen: {mail}"])]),
 "fr": ("Politique de confidentialité", [
   ("En bref", ["Limni ne demande pas de compte, n’affiche pas de publicité et ne vous suit pas. Nous ne vendons pas vos données. Questions : {mail}"]),
+  ("Responsable", ["Responsable du traitement des données dans l’app et sur ce site :", "{address}"]),
   ("Sur votre appareil", ["Vos plans d’eau, niveaux de crue et alarmes sont enregistrés sur votre appareil et affichés sur votre Apple Watch si vous en utilisez une."]),
   ("Notifications", ["Si vous autorisez les notifications, l’app envoie à notre serveur ce qu’il lui faut pour vous prévenir : un jeton push d’Apple, l’autorisation ou non des alertes critiques et, pour chaque plan d’eau suivi, la station, le nom que vous lui avez donné, votre niveau de crue, le délai d’avertissement et les alarmes. Nous n’enregistrons ni nom, ni adresse e-mail, ni position.", "Ces données sont supprimées lorsque l’app n’a pas contacté notre serveur pendant 60 jours, par exemple après sa suppression. Si vous retirez un plan d’eau dans l’app, ses données sont aussi supprimées du serveur. Les notifications sont distribuées par Apple."]),
   ("Position", ["Si vous l’autorisez, l’app utilise votre position pour vous situer sur la carte et lister les stations proches. Elle est utilisée sur votre appareil et ne nous est pas envoyée."]),
@@ -55,6 +61,7 @@ LEGAL = {
   ("Vos droits", ["Vous pouvez demander des informations sur vos données, leur rectification ou leur suppression : {mail}"])]),
 "it": ("Informativa sulla privacy", [
   ("In breve", ["Limni non richiede un account, non mostra pubblicità e non ti traccia. Non vendiamo i tuoi dati. Domande: {mail}"]),
+  ("Titolare", ["Responsabile del trattamento dei dati nell’app e su questo sito:", "{address}"]),
   ("Sul tuo dispositivo", ["I tuoi specchi d’acqua, i livelli di piena e gli allarmi sono salvati sul tuo dispositivo e mostrati sul tuo Apple Watch, se ne usi uno."]),
   ("Notifiche", ["Se consenti le notifiche, l’app invia al nostro server ciò che serve per avvisarti: un token push di Apple, se gli avvisi critici sono consentiti e, per ogni specchio d’acqua monitorato, la stazione, il nome che gli hai dato, il tuo livello di piena, l’anticipo dell’avviso e gli allarmi. Non salviamo nome, indirizzo e-mail o posizione.", "Questi dati vengono eliminati quando l’app non contatta il nostro server per 60 giorni, ad esempio dopo che l’hai eliminata. Se rimuovi uno specchio d’acqua nell’app, i suoi dati vengono rimossi anche dal server. Le notifiche sono recapitate da Apple."]),
   ("Posizione", ["Se lo consenti, l’app usa la tua posizione per mostrarti sulla mappa ed elencare le stazioni vicine. Viene usata sul tuo dispositivo e non ci viene inviata."]),

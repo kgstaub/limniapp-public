@@ -3,7 +3,7 @@
 from html import escape
 from pathlib import Path
 
-from legal import APPLE_EULA, APPLE_NAME, LEGAL, LINKS, MAIL, UPDATED
+from legal import ADDRESS, APPLE_EULA, APPLE_NAME, COUNTRY, LEGAL, LINKS, MAIL, UPDATED
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://limni.app"
@@ -131,8 +131,9 @@ def legal_page(slug, lang):
     title, sections = LEGAL[slug][lang]
     mail = f'<a href="mailto:{MAIL}">{MAIL}</a>'
     apple = f'<a href="{APPLE_EULA}">{APPLE_NAME[lang]}</a>'
+    address = "<br>".join(escape(line) for line in ADDRESS + [COUNTRY[lang]])
     body = "\n".join(f"<h2>{escape(h)}</h2>\n" + "\n".join(
-        f"<p>{escape(t).replace('{mail}', mail).replace('{apple}', apple)}</p>" for t in texts) for h, texts in sections)
+        f"<p>{escape(t).replace('{mail}', mail).replace('{apple}', apple).replace('{address}', address)}</p>" for t in texts) for h, texts in sections)
     alternates = "\n".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{path(l, slug)}">' for l in T)
     langs = "".join(language_link(l, l == lang, slug) for l in T)
     return f'''<!DOCTYPE html>
