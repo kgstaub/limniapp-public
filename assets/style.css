@@ -3,11 +3,11 @@
   --ink: #0c2f3a; --ink-2: #3d5b65;
   --deep: #0a4a5c; --deeper: #07333f;
   --foam: #eefafc; --foam-2: #b9dde6;
-  --flood: #c8102e; --crest: #8fd3e6; --tick: #0c3b4b;
+  --frame: #1b2427; --flood: #c8102e; --crest: #8fd3e6; --tick: #0c3b4b;
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --sky-top: #0b1b22; --sky-bottom: #12323d; --ink: #eefafc; --ink-2: #b3cdd5; --tick: #8fb6c1; --crest: #3f7f92; --deep: #083d4c; --deeper: #052a34; }
+  :root { --frame: #3b4a51; --sky-top: #0b1b22; --sky-bottom: #12323d; --ink: #eefafc; --ink-2: #b3cdd5; --tick: #8fb6c1; --crest: #3f7f92; --deep: #083d4c; --deeper: #052a34; }
 }
 * { box-sizing: border-box; margin: 0; }
 html { -webkit-text-size-adjust: 100%; background: var(--deeper); }
@@ -34,11 +34,9 @@ h1 { font-size: clamp(2.75rem, 6.4vw, 5rem); font-weight: 750; hyphens: manual; 
 .status { margin-top: 32px; font-weight: 650; }
 .status span { display: block; font-weight: 400; color: var(--ink-2); }
 
-.phone { position: relative; width: 100%; max-width: 330px; margin-inline: auto; padding: 9px; background: #10181b; border-radius: 54px; }
+.phone { position: relative; width: 100%; max-width: 330px; margin-inline: auto; padding: 9px; background: var(--frame); border-radius: 54px; }
 .phone img { width: 100%; height: auto; border-radius: 45px; }
-.phone::after { content: ""; position: absolute; top: calc(9px + 1.5%); left: 50%; width: 24%; aspect-ratio: 2.7; translate: -50%; background: #000; border-radius: 99px; }
-
-@media (prefers-color-scheme: dark) { .phone { box-shadow: 0 0 0 1px rgb(185 221 230 / .3); } }
+.phone::after { content: ""; position: absolute; top: calc(9px + 1.5%); left: 50%; width: 24%; aspect-ratio: 2.7; translate: -50%; background: var(--frame); border-radius: 99px; }
 
 /* The flood: the hero stays pinned while this scrolls up over it. Its edge is
    see-through, so what it covers looks submerged before it disappears. */
@@ -84,17 +82,16 @@ h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 720; }
 .everywhere { padding-block: 72px 56px; container-type: inline-size; }
 .everywhere p { margin-top: 20px; color: var(--foam-2); max-width: 38em; }
 .devices { --mm: calc(100cqw / 266); position: relative; margin-top: 56px; height: calc(150 * var(--mm)); }
-.device { position: absolute; background: #10181b; box-shadow: 0 0 0 1px rgb(185 221 230 / .3), 0 1.5cqw 4cqw rgb(2 20 26 / .5); }
+.device { position: absolute; background: var(--frame); box-shadow: 0 1.5cqw 4cqw rgb(2 20 26 / .5); }
 .device img { width: 100%; height: 100%; }
 .device picture { display: block; height: 100%; }
 .duo { left: 0; bottom: 0; width: calc(164.6 * var(--mm)); height: calc(117.8 * var(--mm)); padding: calc(3.45 * var(--mm)); border-radius: calc(13.9 * var(--mm)); }
 .duo img { border-radius: calc(10.5 * var(--mm)); }
 .iphone { left: calc(171 * var(--mm)); bottom: 0; width: calc(71.9 * var(--mm)); height: calc(150 * var(--mm)); padding: calc(2.6 * var(--mm)); border-radius: calc(12.9 * var(--mm)); }
 .iphone img { border-radius: calc(10.3 * var(--mm)); }
-.iphone::after { content: ""; position: absolute; top: calc(4.8 * var(--mm)); left: 50%; width: 24%; aspect-ratio: 2.7; translate: -50%; background: #000; border-radius: 99px; }
-.watch { left: calc(224 * var(--mm)); bottom: calc(-4 * var(--mm)); width: calc(40 * var(--mm)); height: calc(46 * var(--mm)); padding: calc(3.7 * var(--mm)) calc(3.8 * var(--mm)); border-radius: calc(12 * var(--mm)); background: #000; box-shadow: inset 0 0 0 calc(1 * var(--mm)) #4b565b, 0 1.5cqw 4cqw rgb(2 20 26 / .6); }
+.iphone::after { content: ""; position: absolute; top: calc(4.8 * var(--mm)); left: 50%; width: 24%; aspect-ratio: 2.7; translate: -50%; background: var(--frame); border-radius: 99px; }
+.watch { left: calc(224 * var(--mm)); bottom: calc(-4 * var(--mm)); width: calc(40 * var(--mm)); height: calc(46 * var(--mm)); padding: calc(3.7 * var(--mm)) calc(3.8 * var(--mm)); border-radius: calc(12 * var(--mm)); background: #000; }
 .watch img { border-radius: calc(7.8 * var(--mm)); }
-.watch::before { content: ""; position: absolute; left: 100%; top: 24%; width: calc(1.4 * var(--mm)); height: 18%; background: #4b565b; border-radius: 0 calc(1 * var(--mm)) calc(1 * var(--mm)) 0; }
 
 .button { display: inline-flex; align-items: center; min-height: 52px; margin-top: 28px; padding: 12px 26px; border-radius: 99px; background: var(--foam); color: #07333f; font-weight: 650; text-decoration: none; }
 .button:hover { background: #fff; }
@@ -104,6 +101,10 @@ h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 720; }
 .beta { padding-block: 72px 56px; scroll-margin-top: 0; }
 .beta p { margin-top: 20px; color: var(--foam-2); max-width: 38em; }
 .beta .note { font-size: 1rem; }
+.works { list-style: none; padding: 0; margin-top: 40px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.works li { padding: 32px 20px 26px; border-radius: 28px; background: rgb(238 250 252 / .08); text-align: center; color: var(--foam-2); font-size: 1rem; }
+.works svg { display: block; height: 88px; margin: 0 auto 20px; fill: rgb(238 250 252 / .14); stroke: var(--foam-2); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.works strong { display: block; font-size: 1.25rem; font-weight: 680; color: var(--foam); }
 
 .links { display: flex; flex-wrap: wrap; column-gap: 28px; margin-top: 20px; }
 .links a { min-height: 44px; display: inline-flex; align-items: center; }
@@ -136,6 +137,9 @@ footer p + p { margin-top: 12px; }
   .phone { max-width: 290px; }
 }
 @media (max-width: 640px) {
+  .works { grid-template-columns: 1fr; gap: 12px; }
+  .works li { display: grid; grid-template-columns: 84px 1fr; column-gap: 20px; align-items: center; text-align: left; padding: 18px 20px; }
+  .works svg { height: 60px; margin: 0 auto; }
   /* The Duo above, iPhone and Watch below it */
   .devices { --mm: calc(100cqw / 164.6); height: calc(275 * var(--mm)); margin-top: 40px; }
   .duo { bottom: auto; top: 0; }
