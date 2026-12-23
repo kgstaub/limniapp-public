@@ -78,6 +78,34 @@ h1 { font-size: clamp(2.75rem, 6.4vw, 5rem); font-weight: 750; hyphens: manual; 
 .feature.flip .phone { order: -1; }
 h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 720; }
 .feature p { margin-top: 20px; color: var(--foam-2); max-width: 32em; }
+/* Open Duo, iPhone and Watch as a group. Sizes follow the group's width. */
+.everywhere { padding-block: 72px 56px; container-type: inline-size; }
+.everywhere p { margin-top: 20px; color: var(--foam-2); max-width: 38em; }
+.devices { position: relative; margin-top: 56px; height: 57cqw; }
+.device { position: absolute; background: #10181b; box-shadow: 0 0 0 1px rgb(185 221 230 / .3), 0 1.5cqw 4cqw rgb(2 20 26 / .5); }
+.device img { width: 100%; height: auto; }
+.duo { left: 0; top: 0; width: 77cqw; padding: 1cqw; border-radius: 4.4cqw; }
+.duo img { border-radius: 3.4cqw; }
+/* The fold */
+.duo::after { content: ""; position: absolute; inset: 0; left: calc(50% - 1.5cqw); width: 3cqw; background: linear-gradient(90deg, transparent, rgb(0 0 0 / .07) 45%, rgb(255 255 255 / .1) 60%, transparent); }
+.iphone { right: 9cqw; bottom: 0; width: 22cqw; padding: .6cqw; border-radius: 3.6cqw; }
+.iphone img { border-radius: 3cqw; }
+.iphone::after { content: ""; position: absolute; top: 1.2cqw; left: 50%; width: 24%; aspect-ratio: 2.7; translate: -50%; background: #000; border-radius: 99px; }
+.watch { right: 0; bottom: 3cqw; width: 15cqw; padding: 1.1cqw; border-radius: 4.4cqw; background: #000; box-shadow: 0 0 0 .35cqw #4b565b, 0 1.5cqw 4cqw rgb(2 20 26 / .6); }
+.watch img { border-radius: 2.6cqw; }
+.watch::before { content: ""; position: absolute; right: -1cqw; top: 24%; width: .8cqw; height: 18%; background: #4b565b; border-radius: 0 .5cqw .5cqw 0; }
+
+.links { display: flex; flex-wrap: wrap; column-gap: 28px; margin-top: 20px; }
+.links a { min-height: 44px; display: inline-flex; align-items: center; }
+
+/* Impressum, privacy policy and EULA */
+.legal { color: var(--ink); background: linear-gradient(var(--sky-top), var(--sky-bottom)); min-height: 100vh; }
+.legal main { max-width: 720px; padding-block: 40px 24px; }
+.legal h1 { font-size: clamp(2rem, 5vw, 3rem); overflow-wrap: break-word; hyphens: auto; }
+.legal h2 { font-size: 1.35rem; margin-top: 36px; }
+.legal p { margin-top: 10px; color: var(--ink-2); }
+.legal footer { max-width: 720px; color: var(--ink-2); }
+
 .also { padding-block: 72px 24px; }
 .also dl { margin-top: 36px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 72px; }
 .also div { padding-block: 22px; border-top: 1px solid rgb(185 221 230 / .28); }
@@ -94,6 +122,14 @@ footer p + p { margin-top: 12px; }
   .feature { padding-block: 44px; }
   .also dl { grid-template-columns: 1fr; }
   .phone { max-width: 290px; }
+}
+@media (max-width: 640px) {
+  .devices { height: 122cqw; margin-top: 40px; }
+  .duo { width: 100cqw; }
+  .iphone { left: 14cqw; right: auto; width: 38cqw; border-radius: 6.2cqw; }
+  .iphone img { border-radius: 5.6cqw; }
+  .watch { right: 12cqw; bottom: 6cqw; width: 29cqw; padding: 2cqw; border-radius: 8.4cqw; }
+  .watch img { border-radius: 5cqw; }
 }
 @media (max-width: 420px) { .wrap { width: calc(100% - 40px); } .brand span { display: none; } }
 @media (prefers-reduced-motion: reduce) { .surface svg { animation: none !important; } .above { position: relative; top: 0; } .alert { transform: none; } }

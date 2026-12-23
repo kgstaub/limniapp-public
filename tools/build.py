@@ -3,6 +3,8 @@
 from html import escape
 from pathlib import Path
 
+from legal import APPLE_EULA, APPLE_NAME, LEGAL, LINKS, MAIL, UPDATED
+
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://limni.app"
 NAMES = {"en": "English", "de": "Deutsch", "fr": "Français", "it": "Italiano"}
@@ -16,9 +18,11 @@ T = {
   status="Now in beta testing", status2="Coming to the App Store for iPhone and Apple Watch.",
   station_alt="Lauerzersee in Limni: a staff gauge with the current level, 447.11 m, and the flood level above it",
   map_h="Every federal station on one map", map_p="More than 200 measuring stations report their water level every 10 minutes, and many also flow rate and water temperature. Pick the ones near you and see at a glance whether they are rising or falling.",
-  map_alt="Map of Switzerland with measuring stations and a list of two monitored lakes",
+  map_alt="Map of Switzerland with measuring stations and Lauerzersee in the list of monitored lakes",
   warn_h="Set your own flood level", warn_p="You know best when the water reaches your cellar, path or boat. Set that level, and Limni follows the trend and notifies you hours before the water is expected to get there. Add more alarms for rising or falling water.",
   warn_alt="Chart of the past week with the flood level as a red line, and the flood alarm switched on",
+  all_h="On your phone, unfolded and on your wrist", all_p="iPhone Duo shows the level, weather and history of a lake side by side. On Apple Watch, you see how far it is to your flood level without taking out your phone.",
+  all_alt="Limni on an open iPhone Duo, an iPhone 18 Pro and an Apple Watch, showing Lauerzersee at 447.11 m",
   also="Also in Limni", items=[("Weather and rain", "The MeteoSwiss forecast for each station, with the rain still to come."),
     ("30 days of history", "Charts for 24 hours, 7 days and 30 days."),
     ("Widgets and Apple Watch", "The level on your Home Screen, your wrist and your watch face."),
@@ -35,9 +39,11 @@ T = {
   status="Jetzt im Betatest", status2="Bald im App Store für iPhone und Apple Watch.",
   station_alt="Lauerzersee in Limni: Pegellatte mit dem aktuellen Stand von 447.11 m und der Hochwassergrenze darüber",
   map_h="Alle Messstationen des Bundes auf einer Karte", map_p="Über 200 Messstationen melden alle 10 Minuten ihren Pegel, viele auch Abfluss und Wassertemperatur. Wähle die Stationen in deiner Nähe und sieh sofort, ob das Wasser steigt oder fällt.",
-  map_alt="Karte der Schweiz mit Messstationen und einer Liste mit zwei beobachteten Seen",
+  map_alt="Karte der Schweiz mit Messstationen und dem Lauerzersee in der Liste der beobachteten Gewässer",
   warn_h="Leg deine eigene Hochwassergrenze fest", warn_p="Du weisst am besten, wann das Wasser deinen Keller, deinen Weg oder dein Boot erreicht. Gib diesen Pegel ein: Limni verfolgt die Tendenz und benachrichtigt dich Stunden, bevor das Wasser voraussichtlich dort ist. Weitere Alarme für steigendes oder fallendes Wasser kannst du hinzufügen.",
   warn_alt="Verlauf der letzten Woche mit der Hochwassergrenze als roter Linie und eingeschaltetem Hochwasseralarm",
+  all_h="Auf dem iPhone, aufgeklappt und am Handgelenk", all_p="Das iPhone Duo zeigt Pegel, Wetter und Verlauf eines Sees nebeneinander. Auf der Apple Watch siehst du, wie weit es noch bis zu deiner Hochwassergrenze ist, ohne das iPhone hervorzuholen.",
+  all_alt="Limni auf einem offenen iPhone Duo, einem iPhone 18 Pro und einer Apple Watch mit dem Lauerzersee bei 447.11 m",
   also="Ausserdem in Limni", items=[("Wetter und Regen", "Die Prognose von MeteoSchweiz für jede Station, mit dem erwarteten Regen."),
     ("30 Tage Verlauf", "Diagramme für 24 Stunden, 7 Tage und 30 Tage."),
     ("Widgets und Apple Watch", "Der Pegel auf dem Home-Bildschirm, am Handgelenk und auf dem Zifferblatt."),
@@ -54,9 +60,11 @@ T = {
   status="Actuellement en test bêta", status2="Bientôt sur l’App Store pour iPhone et Apple Watch.",
   station_alt="Le Lauerzersee dans Limni : échelle limnimétrique avec le niveau actuel de 447.11 m et le niveau de crue au-dessus",
   map_h="Toutes les stations fédérales sur une carte", map_p="Plus de 200 stations de mesure transmettent leur niveau toutes les 10 minutes, et beaucoup aussi le débit et la température de l’eau. Choisissez celles près de chez vous et voyez d’un coup d’œil si l’eau monte ou baisse.",
-  map_alt="Carte de la Suisse avec les stations de mesure et une liste de deux lacs suivis",
+  map_alt="Carte de la Suisse avec les stations de mesure et le Lauerzersee dans la liste des plans d’eau suivis",
   warn_h="Fixez votre propre niveau de crue", warn_p="Vous savez mieux que personne quand l’eau atteint votre cave, votre chemin ou votre bateau. Indiquez ce niveau : Limni suit la tendance et vous prévient des heures avant que l’eau ne l’atteigne selon la projection. Ajoutez d’autres alarmes pour une eau qui monte ou qui baisse.",
   warn_alt="Graphique de la semaine écoulée avec le niveau de crue en rouge et l’alarme de crue activée",
+  all_h="Sur l’iPhone, déplié et au poignet", all_p="L’iPhone Duo affiche côte à côte le niveau, la météo et l’historique d’un lac. Sur l’Apple Watch, vous voyez la marge restante avant votre niveau de crue sans sortir votre iPhone.",
+  all_alt="Limni sur un iPhone Duo ouvert, un iPhone 18 Pro et une Apple Watch, avec le Lauerzersee à 447.11 m",
   also="Également dans Limni", items=[("Météo et pluie", "Les prévisions de MétéoSuisse pour chaque station, avec la pluie attendue."),
     ("30 jours d’historique", "Graphiques sur 24 heures, 7 jours et 30 jours."),
     ("Widgets et Apple Watch", "Le niveau sur l’écran d’accueil, au poignet et sur le cadran."),
@@ -73,9 +81,11 @@ T = {
   status="Ora in fase di beta test", status2="Presto sull’App Store per iPhone e Apple Watch.",
   station_alt="Il Lauerzersee in Limni: asta idrometrica con il livello attuale di 447.11 m e il livello di piena più in alto",
   map_h="Tutte le stazioni federali su una mappa", map_p="Oltre 200 stazioni di misura comunicano il livello ogni 10 minuti, molte anche la portata e la temperatura dell’acqua. Scegli quelle vicino a te e vedi subito se l’acqua sale o scende.",
-  map_alt="Mappa della Svizzera con le stazioni di misura e un elenco di due laghi monitorati",
+  map_alt="Mappa della Svizzera con le stazioni di misura e il Lauerzersee nell’elenco degli specchi d’acqua monitorati",
   warn_h="Imposta il tuo livello di piena", warn_p="Sai meglio di chiunque altro quando l’acqua raggiunge la tua cantina, il tuo sentiero o la tua barca. Imposta quel livello: Limni segue la tendenza e ti avvisa ore prima che l’acqua lo raggiunga secondo la proiezione. Aggiungi altri allarmi per l’acqua che sale o scende.",
   warn_alt="Grafico dell’ultima settimana con il livello di piena in rosso e l’allarme di piena attivo",
+  all_h="Su iPhone, aperto e al polso", all_p="iPhone Duo mostra fianco a fianco livello, meteo e storico di un lago. Su Apple Watch vedi quanto manca al tuo livello di piena senza prendere l’iPhone.",
+  all_alt="Limni su un iPhone Duo aperto, un iPhone 18 Pro e un Apple Watch, con il Lauerzersee a 447.11 m",
   also="E inoltre", items=[("Meteo e pioggia", "Le previsioni di MeteoSvizzera per ogni stazione, con la pioggia attesa."),
     ("30 giorni di storico", "Grafici su 24 ore, 7 giorni e 30 giorni."),
     ("Widget e Apple Watch", "Il livello sulla schermata Home, al polso e sul quadrante."),
@@ -86,7 +96,8 @@ T = {
   warn="Le proiezioni sono calcolate da misure passate e possono essere errate. In caso di emergenza, segui sempre le istruzioni delle autorità."),
 }
 
-def path(lang): return "/" if lang == "en" else f"/{lang}/"
+def path(lang, slug=""):
+    return ("/" if lang == "en" else f"/{lang}/") + (f"{slug}/" if slug else "")
 
 def wave(cls, d):
     # The path repeats after 1440, so moving it by half its width loops.
@@ -103,9 +114,54 @@ def phone(kind, lang, alt, eager=False):
             f'<img src="/assets/{kind}-{lang}.webp" width="760" height="1652" alt="{escape(alt)}" {load}>'
             f'</picture></div>')
 
-def language_link(lang, is_current):
+def language_link(lang, is_current, slug=""):
     current = ' aria-current="page"' if is_current else ''
-    return f'<a href="{path(lang)}" lang="{lang}" hreflang="{lang}" aria-label="{NAMES[lang]}"{current}>{lang.upper()}</a>'
+    return f'<a href="{path(lang, slug)}" lang="{lang}" hreflang="{lang}" aria-label="{NAMES[lang]}"{current}>{lang.upper()}</a>'
+
+def screen(kind, lang, width, height):
+    dark = "" if kind == "watch" else f'<source srcset="/assets/{kind}-{lang}-dark.webp" media="(prefers-color-scheme: dark)">'
+    name = {"duo": "duo", "list": "iphone", "watch": "watch"}[kind]
+    return (f'<div class="device {name}"><picture>{dark}<img src="/assets/{kind}-{lang}.webp" '
+            f'width="{width}" height="{height}" alt="" loading="lazy"></picture></div>')
+
+def legal_links(lang):
+    return " ".join(f'<a href="{path(lang, slug)}">{escape(name)}</a>' for slug, name in zip(LEGAL, LINKS[lang]))
+
+def legal_page(slug, lang):
+    title, sections = LEGAL[slug][lang]
+    mail = f'<a href="mailto:{MAIL}">{MAIL}</a>'
+    apple = f'<a href="{APPLE_EULA}">{APPLE_NAME[lang]}</a>'
+    body = "\n".join(f"<h2>{escape(h)}</h2>\n" + "\n".join(
+        f"<p>{escape(t).replace('{mail}', mail).replace('{apple}', apple)}</p>" for t in texts) for h, texts in sections)
+    alternates = "\n".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{path(l, slug)}">' for l in T)
+    langs = "".join(language_link(l, l == lang, slug) for l in T)
+    return f'''<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{escape(title)} – Limni</title>
+<link rel="canonical" href="{SITE}{path(lang, slug)}">
+{alternates}
+<link rel="alternate" hreflang="x-default" href="{SITE}{path("en", slug)}">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body class="legal">
+<header class="wrap">
+<a class="brand" href="{path(lang)}" aria-label="Limni"><img src="/assets/icon.webp" width="40" height="40" alt=""><span>Limni</span></a>
+<nav class="langs" aria-label="Language">{langs}</nav>
+</header>
+<main class="wrap">
+<h1>{escape(title)}</h1>
+<p>{UPDATED[lang]}</p>
+{body}
+</main>
+<footer class="wrap"><nav class="links">{legal_links(lang)}</nav></footer>
+</body>
+</html>
+'''
 
 def page(lang):
     t = T[lang]; e = escape
@@ -163,6 +219,15 @@ def page(lang):
 <div><h2>{e(t["warn_h"])}</h2><p>{e(t["warn_p"])}</p></div>
 {phone("chart", lang, t["warn_alt"])}
 </section>
+<section class="wrap everywhere">
+<h2>{e(t["all_h"])}</h2>
+<p>{e(t["all_p"])}</p>
+<div class="devices" role="img" aria-label="{e(t["all_alt"])}">
+{screen("duo", lang, 1500, 1056)}
+{screen("list", lang, 760, 1652)}
+{screen("watch", lang, 416, 496)}
+</div>
+</section>
 <section class="wrap also">
 <h2>{e(t["also"])}</h2>
 <dl>
@@ -172,6 +237,7 @@ def page(lang):
 <footer class="wrap">
 <p>{e(t["src"])}</p>
 <p>{e(t["warn"])}</p>
+<nav class="links">{legal_links(lang)}</nav>
 </footer>
 </div>
 <div class="alert" aria-hidden="true">
@@ -187,3 +253,7 @@ for lang in T:
     out = ROOT / path(lang).strip("/") / "index.html"
     out.parent.mkdir(exist_ok=True)
     out.write_text(page(lang), encoding="utf-8")
+    for slug in LEGAL:
+        out = ROOT / path(lang, slug).strip("/") / "index.html"
+        out.parent.mkdir(exist_ok=True)
+        out.write_text(legal_page(slug, lang), encoding="utf-8")
