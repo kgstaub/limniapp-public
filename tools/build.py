@@ -98,7 +98,10 @@ FRONT = "M0 80C240 125 480 125 720 80S1200 35 1440 80 1920 125 2160 80 2640 35 2
 
 def phone(kind, lang, alt, eager=False):
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
-    return f'<div class="phone"><img src="/assets/{kind}-{lang}.webp" width="760" height="1652" alt="{escape(alt)}" {load}></div>'
+    return (f'<div class="phone"><picture>'
+            f'<source srcset="/assets/{kind}-{lang}-dark.webp" media="(prefers-color-scheme: dark)">'
+            f'<img src="/assets/{kind}-{lang}.webp" width="760" height="1652" alt="{escape(alt)}" {load}>'
+            f'</picture></div>')
 
 def language_link(lang, is_current):
     current = ' aria-current="page"' if is_current else ''

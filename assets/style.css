@@ -38,6 +38,8 @@ h1 { font-size: clamp(2.75rem, 6.4vw, 5rem); font-weight: 750; hyphens: manual; 
 .phone img { width: 100%; height: auto; border-radius: 45px; }
 .phone::after { content: ""; position: absolute; top: calc(9px + 1.5%); left: 50%; width: 24%; aspect-ratio: 2.7; translate: -50%; background: #000; border-radius: 99px; }
 
+@media (prefers-color-scheme: dark) { .phone { box-shadow: 0 0 0 1px rgb(185 221 230 / .3); } }
+
 /* The flood: the hero stays pinned while this scrolls up over it. Its edge is
    see-through, so what it covers looks submerged before it disappears. */
 .tide { position: relative; z-index: 1; height: calc(190px + 60vh); overflow: hidden; pointer-events: none; }
