@@ -2,6 +2,7 @@
 """Writes the page in every language: python3 tools/build.py"""
 from html import escape
 from pathlib import Path
+from urllib.parse import quote
 
 from legal import ADDRESS, APPLE_EULA, APPLE_NAME, COUNTRY, LEGAL, LINKS, MAIL, UPDATED
 
@@ -23,9 +24,20 @@ T = {
   warn_alt="Chart of the past week with the flood level as a red line, and the flood alarm switched on",
   all_h="On your phone, unfolded and on your wrist", all_p="iPhone Duo shows the level, weather and history of a lake side by side. On Apple Watch, you see how far it is to your flood level without taking out your phone.",
   all_alt="Limni on an open iPhone Duo, an iPhone 18 Pro and an Apple Watch, showing Lauerzersee at 447.11 m",
+  w_h='The level on your Home Screen',
+  w_p='Put a lake or river on your Home Screen and see its level without opening Limni. The small widget shows how full the lake is and where your flood level lies, the wide one the past 7 days. Another widget lists several lakes and rivers.',
+  w_alt='Home Screen with two Limni widgets for Lauerzersee: a wide one with the chart and a small one with the water level',
+  b_cta='Join the beta',
+  b_h='Try Limni before everyone else',
+  b_p='Limni is free during the beta. Write to us with the email address of your Apple Account, and we’ll send you an invitation to TestFlight, Apple’s app for beta versions.',
+  b_note='No app for email here? Write to {mail}. We use your address only for the beta. More in the {privacy}.',
+  privacy='privacy policy',
+  b_subject='Limni beta',
+  b_body='I’d like to test Limni.\n\nEmail address of my Apple Account: \nLake or river I’m interested in (optional): ',
+  badge="Limni service status",
   also="Also in Limni", items=[("Weather and rain", "The MeteoSwiss forecast for each station, with the rain still to come."),
     ("30 days of history", "Charts for 24 hours, 7 days and 30 days."),
-    ("Widgets and Apple Watch", "The level on your Home Screen, your wrist and your watch face."),
+    ("On the watch face", "The level as a complication, without opening the app."),
     ("Danger levels explained", "What the five official flood danger levels mean and what to do."),
     ("No account", "Nothing to sign up for. Install it and pick a lake."),
     ("Four languages", "English, German, French and Italian.")],
@@ -44,9 +56,20 @@ T = {
   warn_alt="Verlauf der letzten Woche mit der Hochwassergrenze als roter Linie und eingeschaltetem Hochwasseralarm",
   all_h="Auf dem iPhone, aufgeklappt und am Handgelenk", all_p="Das iPhone Duo zeigt Pegel, Wetter und Verlauf eines Sees nebeneinander. Auf der Apple Watch siehst du, wie weit es noch bis zu deiner Hochwassergrenze ist, ohne das iPhone hervorzuholen.",
   all_alt="Limni auf einem offenen iPhone Duo, einem iPhone 18 Pro und einer Apple Watch mit dem Lauerzersee bei 447.11 m",
+  w_h='Der Pegel auf dem Home-Bildschirm',
+  w_p='Leg einen See oder Fluss auf den Home-Bildschirm und sieh den Pegel, ohne Limni zu öffnen. Das kleine Widget zeigt den Wasserstand und deine Hochwassergrenze, das breite den Verlauf der letzten 7 Tage. Ein weiteres Widget listet mehrere Gewässer auf.',
+  w_alt='Home-Bildschirm mit zwei Limni-Widgets für den Lauerzersee: ein breites mit dem Verlauf und ein kleines mit dem Wasserstand',
+  b_cta='Beta testen',
+  b_h='Teste Limni vor allen anderen',
+  b_p='Während der Beta ist Limni kostenlos. Schreib uns mit der E-Mail-Adresse deines Apple Accounts, und wir schicken dir eine Einladung zu TestFlight, Apples App für Betaversionen.',
+  b_note='Kein E-Mail-Programm auf diesem Gerät? Schreib an {mail}. Wir verwenden deine Adresse nur für die Beta. Mehr dazu in der {privacy}.',
+  privacy='Datenschutzerklärung',
+  b_subject='Limni Beta',
+  b_body='Ich möchte Limni testen.\n\nE-Mail-Adresse meines Apple Accounts: \nSee oder Fluss, der mich interessiert (optional): ',
+  badge="Status des Limni-Dienstes",
   also="Ausserdem in Limni", items=[("Wetter und Regen", "Die Prognose von MeteoSchweiz für jede Station, mit dem erwarteten Regen."),
     ("30 Tage Verlauf", "Diagramme für 24 Stunden, 7 Tage und 30 Tage."),
-    ("Widgets und Apple Watch", "Der Pegel auf dem Home-Bildschirm, am Handgelenk und auf dem Zifferblatt."),
+    ("Auf dem Zifferblatt", "Der Pegel als Komplikation, ohne die App zu öffnen."),
     ("Gefahrenstufen erklärt", "Was die fünf offiziellen Hochwasser-Gefahrenstufen bedeuten und was zu tun ist."),
     ("Kein Konto", "Keine Anmeldung nötig. Installieren und See auswählen."),
     ("Vier Sprachen", "Deutsch, Französisch, Italienisch und Englisch.")],
@@ -65,9 +88,20 @@ T = {
   warn_alt="Graphique de la semaine écoulée avec le niveau de crue en rouge et l’alarme de crue activée",
   all_h="Sur l’iPhone, déplié et au poignet", all_p="L’iPhone Duo affiche côte à côte le niveau, la météo et l’historique d’un lac. Sur l’Apple Watch, vous voyez la marge restante avant votre niveau de crue sans sortir votre iPhone.",
   all_alt="Limni sur un iPhone Duo ouvert, un iPhone 18 Pro et une Apple Watch, avec le Lauerzersee à 447.11 m",
+  w_h='Le niveau sur l’écran d’accueil',
+  w_p='Placez un lac ou un cours d’eau sur l’écran d’accueil et voyez son niveau sans ouvrir Limni. Le petit widget montre le niveau de l’eau et votre niveau de crue, le grand les 7 derniers jours. Un autre widget liste plusieurs plans d’eau.',
+  w_alt='Écran d’accueil avec deux widgets Limni pour le Lauerzersee : un large avec le graphique et un petit avec le niveau de l’eau',
+  b_cta='Tester la bêta',
+  b_h='Essayez Limni avant tout le monde',
+  b_p='Limni est gratuite pendant la bêta. Écrivez-nous avec l’adresse e-mail de votre compte Apple et nous vous enverrons une invitation à TestFlight, l’app d’Apple pour les versions bêta.',
+  b_note='Pas d’app e-mail sur cet appareil ? Écrivez à {mail}. Nous utilisons votre adresse uniquement pour la bêta. Plus de détails dans la {privacy}.',
+  privacy='politique de confidentialité',
+  b_subject='Bêta Limni',
+  b_body='J’aimerais tester Limni.\n\nAdresse e-mail de mon compte Apple : \nLac ou cours d’eau qui m’intéresse (facultatif) : ',
+  badge="État du service Limni",
   also="Également dans Limni", items=[("Météo et pluie", "Les prévisions de MétéoSuisse pour chaque station, avec la pluie attendue."),
     ("30 jours d’historique", "Graphiques sur 24 heures, 7 jours et 30 jours."),
-    ("Widgets et Apple Watch", "Le niveau sur l’écran d’accueil, au poignet et sur le cadran."),
+    ("Sur le cadran", "Le niveau en complication, sans ouvrir l’app."),
     ("Les niveaux de danger expliqués", "Ce que signifient les cinq niveaux officiels de danger de crue et que faire."),
     ("Sans compte", "Aucune inscription. Installez l’app et choisissez un lac."),
     ("Quatre langues", "Français, allemand, italien et anglais.")],
@@ -86,9 +120,20 @@ T = {
   warn_alt="Grafico dell’ultima settimana con il livello di piena in rosso e l’allarme di piena attivo",
   all_h="Su iPhone, aperto e al polso", all_p="iPhone Duo mostra fianco a fianco livello, meteo e storico di un lago. Su Apple Watch vedi quanto manca al tuo livello di piena senza prendere l’iPhone.",
   all_alt="Limni su un iPhone Duo aperto, un iPhone 18 Pro e un Apple Watch, con il Lauerzersee a 447.11 m",
+  w_h='Il livello sulla schermata Home',
+  w_p='Metti un lago o un fiume sulla schermata Home e vedi il livello senza aprire Limni. Il widget piccolo mostra il livello dell’acqua e il tuo livello di piena, quello largo gli ultimi 7 giorni. Un altro widget elenca più specchi d’acqua.',
+  w_alt='Schermata Home con due widget Limni per il Lauerzersee: uno largo con il grafico e uno piccolo con il livello dell’acqua',
+  b_cta='Prova la beta',
+  b_h='Prova Limni prima di tutti',
+  b_p='Durante la beta Limni è gratuita. Scrivici con l’indirizzo e-mail del tuo Apple Account e ti invieremo un invito a TestFlight, l’app di Apple per le versioni beta.',
+  b_note='Nessuna app e-mail su questo dispositivo? Scrivi a {mail}. Usiamo il tuo indirizzo solo per la beta. Maggiori dettagli nell’{privacy}.',
+  privacy='informativa sulla privacy',
+  b_subject='Beta Limni',
+  b_body='Vorrei provare Limni.\n\nIndirizzo e-mail del mio Apple Account: \nLago o fiume che mi interessa (facoltativo): ',
+  badge="Stato del servizio Limni",
   also="E inoltre", items=[("Meteo e pioggia", "Le previsioni di MeteoSvizzera per ogni stazione, con la pioggia attesa."),
     ("30 giorni di storico", "Grafici su 24 ore, 7 giorni e 30 giorni."),
-    ("Widget e Apple Watch", "Il livello sulla schermata Home, al polso e sul quadrante."),
+    ("Sul quadrante", "Il livello come complicazione, senza aprire l’app."),
     ("Gradi di pericolo spiegati", "Cosa significano i cinque gradi ufficiali di pericolo di piena e cosa fare."),
     ("Nessun account", "Nessuna registrazione. Installa l’app e scegli un lago."),
     ("Quattro lingue", "Italiano, tedesco, francese e inglese.")],
@@ -98,6 +143,10 @@ T = {
 
 def path(lang, slug=""):
     return ("/" if lang == "en" else f"/{lang}/") + (f"{slug}/" if slug else "")
+
+# Live status from Phare. The only thing the site loads from elsewhere.
+STATUS = ("https://status.limni.app/embed-badges/live-status?align=start&background-light=f2f0e3&text-light=2e2e2e"
+          "&background-dark=2e2e2e&text-dark=f2f0e3")
 
 def wave(cls, d):
     # The path repeats after 1440, so moving it by half its width loops.
@@ -168,6 +217,8 @@ def page(lang):
     t = T[lang]; e = escape
     alternates = "\n".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{path(l)}">' for l in T)
     langs = "".join(language_link(l, l == lang) for l in T)
+    note = e(t["b_note"]).replace("{mail}", f'<a href="mailto:{MAIL}">{MAIL}</a>').replace("{privacy}", f'<a href="{path(lang, "privacy")}">{e(t["privacy"])}</a>')
+    signup = e(f'mailto:{MAIL}?subject={quote(t["b_subject"])}&body={quote(t["b_body"].replace(chr(10), chr(13) + chr(10)))}')
     items = "\n".join(f"<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>" for a, b in t["items"])
     return f'''<!DOCTYPE html>
 <html lang="{lang}">
@@ -203,6 +254,7 @@ def page(lang):
 <h1>{e(t["h1"])}</h1>
 <p class="lead">{e(t["lead"])}</p>
 <p class="status">{e(t["status"])}<span>{e(t["status2"])}</span></p>
+<a class="button" href="#beta">{e(t["b_cta"])}</a>
 </div>
 {phone("station", lang, t["station_alt"], True)}
 </main>
@@ -220,6 +272,10 @@ def page(lang):
 <div><h2>{e(t["warn_h"])}</h2><p>{e(t["warn_p"])}</p></div>
 {phone("chart", lang, t["warn_alt"])}
 </section>
+<section class="wrap feature">
+<div><h2>{e(t["w_h"])}</h2><p>{e(t["w_p"])}</p></div>
+{phone("widgets", lang, t["w_alt"])}
+</section>
 <section class="wrap everywhere">
 <h2>{e(t["all_h"])}</h2>
 <p>{e(t["all_p"])}</p>
@@ -235,10 +291,17 @@ def page(lang):
 {items}
 </dl>
 </section>
+<section class="wrap beta" id="beta">
+<h2>{e(t["b_h"])}</h2>
+<p>{e(t["b_p"])}</p>
+<a class="button" href="{signup}">{e(t["b_cta"])}</a>
+<p class="note">{note}</p>
+</section>
 <footer class="wrap">
 <p>{e(t["src"])}</p>
 <p>{e(t["warn"])}</p>
 <nav class="links">{legal_links(lang)}</nav>
+<iframe class="badge" src="{e(STATUS)}" title="{e(t["badge"])}" width="190" height="30" loading="lazy" frameborder="0" scrolling="no" style="color-scheme: light dark;"></iframe>
 </footer>
 </div>
 <div class="alert" aria-hidden="true">
