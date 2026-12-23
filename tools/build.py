@@ -174,7 +174,7 @@ def phone(kind, lang, alt, eager=False):
 # Own symbols, all at the same scale. Not Apple's compatibility icons.
 SYMBOLS = {
     "iPhone": ("iOS 26", '<svg viewBox="0 0 56 100" aria-hidden="true"><rect x="5" y="4" width="46" height="92" rx="11"/><path d="M24 14h8"/></svg>'),
-    "iPhone Duo": ("iOS 26", '<svg viewBox="0 0 114 100" aria-hidden="true"><rect x="5" y="22" width="104" height="74" rx="11"/><path d="M57 24v70" stroke-width="3" stroke-dasharray="1 8"/></svg>'),
+    "iPhone Duo": ("iOS 27.1", '<svg viewBox="0 0 114 100" aria-hidden="true"><rect x="5" y="22" width="104" height="74" rx="11"/><path d="M57 24v70" stroke-width="3" stroke-dasharray="1 8"/></svg>'),
     "Apple Watch": ("watchOS 26", '<svg viewBox="0 0 56 100" aria-hidden="true"><path d="M17 54l3-14h16l3 14M17 82l3 14h16l3-14"/><rect x="11" y="50" width="34" height="37" rx="10"/></svg>'),
 }
 
