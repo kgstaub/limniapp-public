@@ -25,7 +25,7 @@
 </head>
 <body>
 <div class="above">
-<div class="gauge" aria-hidden="true"></div>
+<div class="gauge" aria-hidden="true"><div class="mark"></div></div>
 <header class="wrap">
 <a class="brand" href="/" aria-label="Limni"><img src="/assets/icon.webp" width="40" height="40" alt=""><span>Limni</span></a>
 <nav class="langs" aria-label="Language"><a href="/" lang="en" hreflang="en" aria-label="English" aria-current="page">EN</a><a href="/de/" lang="de" hreflang="de" aria-label="Deutsch">DE</a><a href="/fr/" lang="fr" hreflang="fr" aria-label="Français">FR</a><a href="/it/" lang="it" hreflang="it" aria-label="Italiano">IT</a></nav>
@@ -38,7 +38,10 @@
 </div>
 <div class="phone"><img src="/assets/station-en.webp" width="760" height="1652" alt="Lauerzersee in Limni: a staff gauge with the current level, 447.11 m, and the flood level above it" fetchpriority="high"></div>
 </main>
-<div class="water"><svg class="back" viewBox="0 0 2880 190" preserveAspectRatio="none" aria-hidden="true"><path fill="rgb(134 212 232 / .55)" d="M0 60C240 10 480 10 720 60S1200 110 1440 60 1920 10 2160 60 2640 110 2880 60V190H0Z"/></svg><svg class="front" viewBox="0 0 2880 190" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--deep)" d="M0 80C240 125 480 125 720 80S1200 35 1440 80 1920 125 2160 80 2640 35 2880 80V190H0Z"/></svg></div>
+</div>
+<div class="tide" aria-hidden="true">
+<div class="surface"><svg class="back" viewBox="0 0 2880 190" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60C240 10 480 10 720 60S1200 110 1440 60 1920 10 2160 60 2640 110 2880 60V190H0Z"/></svg><svg class="front" viewBox="0 0 2880 190" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80C240 125 480 125 720 80S1200 35 1440 80 1920 125 2160 80 2640 35 2880 80V190H0Z"/></svg></div>
+<div class="depth"></div>
 </div>
 <div class="below">
 <section class="wrap feature">
@@ -65,5 +68,10 @@
 <p>Projections are calculated from past readings and may be wrong. In an emergency, always follow the instructions of the authorities.</p>
 </footer>
 </div>
+<div class="alert" aria-hidden="true">
+<img src="/assets/icon.webp" width="44" height="44" alt="">
+<div><small>now</small><strong>The water has reached your mark</strong>With Limni, you’d have known hours ago.</div>
+</div>
+<script src="/assets/flood.js"></script>
 </body>
 </html>

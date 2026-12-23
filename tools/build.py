@@ -11,6 +11,7 @@ T = {
 "en": dict(
   title="Limni – water levels of Swiss lakes and rivers",
   h1="Know before the water rises.",
+  now="now", alert_h="The water has reached your mark", alert_p="With Limni, you’d have known hours ago.",
   lead="Limni shows the current level of lakes and rivers across Switzerland, and warns you before they reach the mark that matters to you.",
   status="Now in beta testing", status2="Coming to the App Store for iPhone and Apple Watch.",
   station_alt="Lauerzersee in Limni: a staff gauge with the current level, 447.11 m, and the flood level above it",
@@ -29,6 +30,7 @@ T = {
 "de": dict(
   title="Limni – Pegelstände von Schweizer Seen und Flüssen",
   h1="Wissen, bevor das Wasser steigt.",
+  now="jetzt", alert_h="Das Wasser hat deine Marke erreicht", alert_p="Mit Limni hättest du es schon vor Stunden gewusst.",
   lead="Limni zeigt den aktuellen Pegel von Seen und Flüssen in der ganzen Schweiz und warnt dich, bevor sie die Marke erreichen, die für dich zählt.",
   status="Jetzt im Betatest", status2="Bald im App Store für iPhone und Apple Watch.",
   station_alt="Lauerzersee in Limni: Pegellatte mit dem aktuellen Stand von 447.11 m und der Hochwassergrenze darüber",
@@ -47,6 +49,7 @@ T = {
 "fr": dict(
   title="Limni – niveaux des lacs et cours d’eau suisses",
   h1="Savoir avant que l’eau monte.",
+  now="maintenant", alert_h="L’eau a atteint votre seuil", alert_p="Avec Limni, vous l’auriez su des heures plus tôt.",
   lead="Limni affiche le niveau actuel des lacs et des cours d’eau dans toute la Suisse et vous prévient avant qu’ils n’atteignent le seuil qui compte pour vous.",
   status="Actuellement en test bêta", status2="Bientôt sur l’App Store pour iPhone et Apple Watch.",
   station_alt="Le Lauerzersee dans Limni : échelle limnimétrique avec le niveau actuel de 447.11 m et le niveau de crue au-dessus",
@@ -65,6 +68,7 @@ T = {
 "it": dict(
   title="Limni – livelli di laghi e fiumi svizzeri",
   h1="Saperlo prima che l’acqua salga.",
+  now="ora", alert_h="L’acqua ha raggiunto la tua soglia", alert_p="Con Limni l’avresti saputo ore prima.",
   lead="Limni mostra il livello attuale di laghi e fiumi in tutta la Svizzera e ti avvisa prima che raggiungano la soglia che conta per te.",
   status="Ora in fase di beta test", status2="Presto sull’App Store per iPhone e Apple Watch.",
   station_alt="Il Lauerzersee in Limni: asta idrometrica con il livello attuale di 447.11 m e il livello di piena più in alto",
@@ -84,10 +88,10 @@ T = {
 
 def path(lang): return "/" if lang == "en" else f"/{lang}/"
 
-def wave(cls, d, fill):
+def wave(cls, d):
     # The path repeats after 1440, so moving it by half its width loops.
     return (f'<svg class="{cls}" viewBox="0 0 2880 190" preserveAspectRatio="none" aria-hidden="true">'
-            f'<path fill="{fill}" d="{d}"/></svg>')
+            f'<path d="{d}"/></svg>')
 
 BACK = "M0 60C240 10 480 10 720 60S1200 110 1440 60 1920 10 2160 60 2640 110 2880 60V190H0Z"
 FRONT = "M0 80C240 125 480 125 720 80S1200 35 1440 80 1920 125 2160 80 2640 35 2880 80V190H0Z"
@@ -129,7 +133,7 @@ def page(lang):
 </head>
 <body>
 <div class="above">
-<div class="gauge" aria-hidden="true"></div>
+<div class="gauge" aria-hidden="true"><div class="mark"></div></div>
 <header class="wrap">
 <a class="brand" href="{path(lang)}" aria-label="Limni"><img src="/assets/icon.webp" width="40" height="40" alt=""><span>Limni</span></a>
 <nav class="langs" aria-label="Language">{langs}</nav>
@@ -142,7 +146,10 @@ def page(lang):
 </div>
 {phone("station", lang, t["station_alt"], True)}
 </main>
-<div class="water">{wave("back", BACK, "rgb(134 212 232 / .55)")}{wave("front", FRONT, "var(--deep)")}</div>
+</div>
+<div class="tide" aria-hidden="true">
+<div class="surface">{wave("back", BACK)}{wave("front", FRONT)}</div>
+<div class="depth"></div>
 </div>
 <div class="below">
 <section class="wrap feature">
@@ -164,6 +171,11 @@ def page(lang):
 <p>{e(t["warn"])}</p>
 </footer>
 </div>
+<div class="alert" aria-hidden="true">
+<img src="/assets/icon.webp" width="44" height="44" alt="">
+<div><small>{e(t["now"])}</small><strong>{e(t["alert_h"])}</strong>{e(t["alert_p"])}</div>
+</div>
+<script src="/assets/flood.js"></script>
 </body>
 </html>
 '''

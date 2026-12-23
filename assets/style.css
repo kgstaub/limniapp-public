@@ -3,11 +3,11 @@
   --ink: #0c2f3a; --ink-2: #3d5b65;
   --deep: #0a4a5c; --deeper: #07333f;
   --foam: #eefafc; --foam-2: #b9dde6;
-  --flood: #c8102e; --tick: #0c3b4b;
+  --flood: #c8102e; --crest: #8fd3e6; --tick: #0c3b4b;
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --sky-top: #0b1b22; --sky-bottom: #12323d; --ink: #eefafc; --ink-2: #b3cdd5; --tick: #8fb6c1; --deep: #083d4c; --deeper: #052a34; }
+  :root { --sky-top: #0b1b22; --sky-bottom: #12323d; --ink: #eefafc; --ink-2: #b3cdd5; --tick: #8fb6c1; --crest: #3f7f92; --deep: #083d4c; --deeper: #052a34; }
 }
 * { box-sizing: border-box; margin: 0; }
 html { -webkit-text-size-adjust: 100%; background: var(--deeper); }
@@ -19,7 +19,9 @@ img { display: block; max-width: 100%; }
 h1, h2, h3 { line-height: 1.08; letter-spacing: -.022em; text-wrap: balance; }
 
 /* Above the water */
-.above { position: relative; color: var(--ink); background: linear-gradient(var(--sky-top), var(--sky-bottom)); overflow: hidden; }
+.above { position: sticky; top: var(--pin, 0px); color: var(--ink); background: linear-gradient(var(--sky-top), var(--sky-bottom) calc(100% - 70vh)); overflow: hidden;
+  /* Reaches on behind the see-through water. */
+  padding-bottom: 70vh; margin-bottom: calc(-70vh - 150px); }
 header { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 20px; }
 .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.25rem; text-decoration: none; min-height: 44px; }
 .brand img { width: 40px; height: 40px; border-radius: 9px; }
@@ -36,22 +38,40 @@ h1 { font-size: clamp(2.75rem, 6.4vw, 5rem); font-weight: 750; hyphens: manual; 
 .phone img { width: 100%; height: auto; border-radius: 45px; }
 .phone::after { content: ""; position: absolute; top: calc(9px + 1.5%); left: 50%; width: 24%; aspect-ratio: 2.7; translate: -50%; background: #000; border-radius: 99px; }
 
-/* The waterline: the hero's phone stands in it. */
-.water { position: relative; height: 190px; margin-top: -150px; z-index: 1; pointer-events: none; }
-.water svg { position: absolute; inset: 0; width: 200%; height: 100%; }
-.water .back { animation: drift 26s linear infinite reverse; }
-.water .front { animation: drift 18s linear infinite; }
+/* The flood: the hero stays pinned while this scrolls up over it. Its edge is
+   see-through, so what it covers looks submerged before it disappears. */
+.tide { position: relative; z-index: 1; height: calc(190px + 60vh); overflow: hidden; pointer-events: none; }
+.surface { position: absolute; inset: 0; opacity: .8; }
+.surface svg { position: absolute; top: 0; left: 0; width: 200%; height: 190px; }
+.surface::after { content: ""; position: absolute; inset: 189px 0 0; background: var(--deep); }
+.surface .back { fill: var(--crest); animation: drift 26s linear infinite reverse; }
+.surface .front { fill: var(--deep); animation: drift 18s linear infinite; }
+.depth { position: absolute; inset: 150px 0 0; background: linear-gradient(transparent, var(--deep) 85%); }
 @keyframes drift { to { transform: translateX(-50%); } }
 
 /* Staff gauge down the left edge */
-.gauge { position: absolute; left: 0; top: 0; bottom: 0; width: 44px; background:
-  repeating-linear-gradient(transparent 0 97px, var(--tick) 97px 100px) 0 0 / 34px 100%,
-  repeating-linear-gradient(transparent 0 17.6px, var(--tick) 17.6px 20px) 0 0 / 18px 100%; background-repeat: no-repeat; opacity: .75; }
-.gauge::after { content: ""; position: absolute; left: 0; top: 196px; width: 44px; height: 6px; background: var(--flood); }
-@media (max-width: 1200px) { .gauge { display: none; } }
+.gauge { --long: 34px; --short: 18px; position: absolute; left: 0; top: 0; bottom: 0; width: 44px; opacity: .75; background:
+  repeating-linear-gradient(transparent 0 97px, var(--tick) 97px 100px) 0 0 / var(--long) 100%,
+  repeating-linear-gradient(transparent 0 17.6px, var(--tick) 17.6px 20px) 0 0 / var(--short) 100%; background-repeat: no-repeat; }
+/* Stays in view while the hero is pinned. */
+.mark { position: absolute; left: 0; top: calc(196px - var(--pin, 0px)); width: calc(var(--long) + 10px); height: 6px; background: var(--flood); }
+@media (max-width: 1200px) { .gauge { --long: 12px; --short: 7px; } .mark { width: 18px; } }
+
+/* Appears when the water reaches the mark (flood.js). */
+.alert { position: fixed; z-index: 2; top: 20px; right: 24px; width: min(400px, 100% - 32px); display: flex; align-items: center; gap: 14px; padding: 14px 18px 14px 14px;
+  border-radius: 26px; color: #0c2f3a; background: rgb(247 252 253 / .9); -webkit-backdrop-filter: blur(24px) saturate(1.6); backdrop-filter: blur(24px) saturate(1.6);
+  box-shadow: 0 12px 36px rgb(4 30 38 / .32); font-size: 1rem; line-height: 1.35; pointer-events: none;
+  visibility: hidden; opacity: 0; transform: translateY(-130%) scale(.94); transition: transform .5s cubic-bezier(.3, 1.25, .5, 1), opacity .25s, visibility 0s .5s; }
+.alert.shown { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+.alert img { width: 44px; height: 44px; border-radius: 10px; flex: none; }
+.alert div { flex: 1; }
+.alert strong { display: block; font-weight: 650; }
+.alert small { float: right; margin-left: 10px; font-size: .875rem; color: #3d5b65; }
+@media (max-width: 800px) { .alert { top: max(12px, env(safe-area-inset-top)); right: 16px; } }
+@media (prefers-color-scheme: dark) { .alert { color: #eefafc; background: rgb(30 48 55 / .88); } .alert small { color: #b3cdd5; } }
 
 /* Below it */
-.below { position: relative; margin-top: -1px; background: linear-gradient(var(--deep), var(--deeper) 70%); padding-top: 32px; }
+.below { position: relative; z-index: 1; margin-top: -1px; background: linear-gradient(var(--deep), var(--deeper) 70%); padding-top: 1px; }
 .feature { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; padding-block: 56px; }
 .feature.flip .phone { order: -1; }
 h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 720; }
@@ -74,4 +94,4 @@ footer p + p { margin-top: 12px; }
   .phone { max-width: 290px; }
 }
 @media (max-width: 420px) { .wrap { width: calc(100% - 40px); } .brand span { display: none; } }
-@media (prefers-reduced-motion: reduce) { .water svg { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .surface svg { animation: none !important; } .above { position: relative; top: 0; } .alert { transform: none; } }
