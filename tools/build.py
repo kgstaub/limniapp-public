@@ -34,6 +34,7 @@ T = {
   privacy='privacy policy',
   b_subject='Limni beta',
   b_body='I’d like to test Limni.\n\nEmail address of my Apple Account: \nLake or river I’m interested in (optional): ',
+  marks="Apple Watch, iPhone and TestFlight are trademarks of Apple Inc., registered in the U.S. and other countries. iPhone Duo is a trademark of Apple Inc. App Store is a service mark of Apple Inc.",
   badge="Limni service status",
   also="Also in Limni", items=[("Weather and rain", "The MeteoSwiss forecast for each station, with the rain still to come."),
     ("30 days of history", "Charts for 24 hours, 7 days and 30 days."),
@@ -66,6 +67,7 @@ T = {
   privacy='Datenschutzerklärung',
   b_subject='Limni Beta',
   b_body='Ich möchte Limni testen.\n\nE-Mail-Adresse meines Apple Accounts: \nSee oder Fluss, der mich interessiert (optional): ',
+  marks="Apple Watch, iPhone und TestFlight sind Marken von Apple Inc., eingetragen in den USA und anderen Ländern. iPhone Duo ist eine Marke von Apple Inc. App Store ist eine Dienstleistungsmarke von Apple Inc.",
   badge="Status des Limni-Dienstes",
   also="Ausserdem in Limni", items=[("Wetter und Regen", "Die Prognose von MeteoSchweiz für jede Station, mit dem erwarteten Regen."),
     ("30 Tage Verlauf", "Diagramme für 24 Stunden, 7 Tage und 30 Tage."),
@@ -98,6 +100,7 @@ T = {
   privacy='politique de confidentialité',
   b_subject='Bêta Limni',
   b_body='J’aimerais tester Limni.\n\nAdresse e-mail de mon compte Apple : \nLac ou cours d’eau qui m’intéresse (facultatif) : ',
+  marks="Apple Watch, iPhone et TestFlight sont des marques d’Apple Inc., déposées aux États-Unis et dans d’autres pays. iPhone Duo est une marque d’Apple Inc. App Store est une marque de service d’Apple Inc.",
   badge="État du service Limni",
   also="Également dans Limni", items=[("Météo et pluie", "Les prévisions de MétéoSuisse pour chaque station, avec la pluie attendue."),
     ("30 jours d’historique", "Graphiques sur 24 heures, 7 jours et 30 jours."),
@@ -130,6 +133,7 @@ T = {
   privacy='informativa sulla privacy',
   b_subject='Beta Limni',
   b_body='Vorrei provare Limni.\n\nIndirizzo e-mail del mio Apple Account: \nLago o fiume che mi interessa (facoltativo): ',
+  marks="Apple Watch, iPhone e TestFlight sono marchi di Apple Inc., registrati negli Stati Uniti e in altri Paesi. iPhone Duo è un marchio di Apple Inc. App Store è un marchio di servizio di Apple Inc.",
   badge="Stato del servizio Limni",
   also="E inoltre", items=[("Meteo e pioggia", "Le previsioni di MeteoSvizzera per ogni stazione, con la pioggia attesa."),
     ("30 giorni di storico", "Grafici su 24 ore, 7 giorni e 30 giorni."),
@@ -300,6 +304,7 @@ def page(lang):
 <footer class="wrap">
 <p>{e(t["src"])}</p>
 <p>{e(t["warn"])}</p>
+<p>{e(t["marks"])}</p>
 <nav class="links">{legal_links(lang)}</nav>
 <iframe class="badge" src="{e(STATUS)}" title="{e(t["badge"])}" width="190" height="30" loading="lazy" frameborder="0" scrolling="no" style="color-scheme: light dark;"></iframe>
 </footer>
