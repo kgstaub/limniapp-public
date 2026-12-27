@@ -15,16 +15,18 @@
 </head>
 <body>
 <main class="wrap" style="padding-block:20vh">
-<h1 id="h">Water level</h1>
+<h1 id="h" style="overflow-wrap:break-word">Water level</h1>
+<p class="lead" id="w" style="font-weight:650;color:var(--foam)" hidden></p>
 <p class="lead" style="color:var(--foam-2)" id="p">See the current level at the Federal Office for the Environment. Limni will soon show it here directly on iPhone.</p>
 <p class="lead"><a id="f" href="https://www.hydrodaten.admin.ch/en">Current level at the FOEN</a></p>
 <p class="lead"><a id="l" href="/">About Limni</a></p>
 </main>
+<script src="/w/stations.js"></script>
 <script>
 const T = {
-  de: ["Pegelstand", "Sieh dir den aktuellen Pegel beim Bundesamt für Umwelt an. Bald zeigt ihn Limni auf dem iPhone direkt.", "Aktueller Pegel beim BAFU", "Über Limni", "/de/"],
-  fr: ["Niveau de l’eau", "Consultez le niveau actuel auprès de l’Office fédéral de l’environnement. Bientôt, Limni l’affichera directement sur iPhone.", "Niveau actuel à l’OFEV", "À propos de Limni", "/fr/"],
-  it: ["Livello dell’acqua", "Consulta il livello attuale presso l’Ufficio federale dell’ambiente. Presto Limni lo mostrerà direttamente su iPhone.", "Livello attuale all’UFAM", "Informazioni su Limni", "/it/"]
+  de: ["Pegelstand", "Sieh dir den aktuellen Pegel beim Bundesamt für Umwelt an. Bald zeigt ihn Limni auf dem iPhone direkt.", "Aktueller Pegel beim BAFU", "Über Limni", "/de/", "Pegelstand bei"],
+  fr: ["Niveau de l’eau", "Consultez le niveau actuel auprès de l’Office fédéral de l’environnement. Bientôt, Limni l’affichera directement sur iPhone.", "Niveau actuel à l’OFEV", "À propos de Limni", "/fr/", "Niveau de l’eau à"],
+  it: ["Livello dell’acqua", "Consulta il livello attuale presso l’Ufficio federale dell’ambiente. Presto Limni lo mostrerà direttamente su iPhone.", "Livello attuale all’UFAM", "Informazioni su Limni", "/it/", "Livello dell’acqua a"]
 };
 const $ = id => document.getElementById(id);
 const lang = navigator.languages.map(l => l.slice(0, 2)).find(l => l === "en" || T[l]) || "en";
@@ -35,6 +37,13 @@ if (T[lang]) {
   document.title = T[lang][0] + " – Limni";
 }
 const station = new URLSearchParams(location.search).get("s") || "";
+if (typeof STATIONS !== "undefined" && Object.hasOwn(STATIONS, station)) {
+  const [name, water] = STATIONS[station];
+  $("h").textContent = (T[lang]?.[5] ?? "Water level at") + " " + name;
+  $("w").textContent = water;
+  $("w").hidden = false;
+  document.title = $("h").textContent + " (" + water + ") – Limni";
+}
 $("f").href = "https://www.hydrodaten.admin.ch/" + lang + (/^\d{1,6}$/.test(station)
   ? "/seen-und-fluesse/" + (lang === "en" ? "stations" : "stationen-und-daten") + "/" + station : "");
 </script>
