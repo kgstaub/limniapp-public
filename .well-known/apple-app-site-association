@@ -1,0 +1,8 @@
+{
+  "applinks": {
+    "details": [
+      { "appIDs": ["39PWZFEEBU.ee.staub.levels.app"], "components": [{ "/": "/w/*", "?": { "s": "?*" } }] }
+    ]
+  },
+  "appclips": { "apps": ["39PWZFEEBU.ee.staub.levels.app.Clip"] }
+}

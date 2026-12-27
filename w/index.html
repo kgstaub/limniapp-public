@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Water level – Limni</title>
+<!-- Once Limni is in the App Store, add its number here to show the App Clip:
+<meta name="apple-itunes-app" content="app-id=NUMBER, app-clip-bundle-id=ee.staub.levels.app.Clip, app-clip-display=card">
+-->
+<link rel="icon" href="/assets/favicon.png">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<main class="wrap" style="padding-block:20vh">
+<h1 id="h">Water level</h1>
+<p class="lead" style="color:var(--foam-2)" id="p">See the current level at the Federal Office for the Environment. Limni will soon show it here directly on iPhone.</p>
+<p class="lead"><a id="f" href="https://www.hydrodaten.admin.ch/en">Current level at the FOEN</a></p>
+<p class="lead"><a id="l" href="/">About Limni</a></p>
+</main>
+<script>
+const T = {
+  de: ["Pegelstand", "Sieh dir den aktuellen Pegel beim Bundesamt für Umwelt an. Bald zeigt ihn Limni auf dem iPhone direkt.", "Aktueller Pegel beim BAFU", "Über Limni", "/de/"],
+  fr: ["Niveau de l’eau", "Consultez le niveau actuel auprès de l’Office fédéral de l’environnement. Bientôt, Limni l’affichera directement sur iPhone.", "Niveau actuel à l’OFEV", "À propos de Limni", "/fr/"],
+  it: ["Livello dell’acqua", "Consulta il livello attuale presso l’Ufficio federale dell’ambiente. Presto Limni lo mostrerà direttamente su iPhone.", "Livello attuale all’UFAM", "Informazioni su Limni", "/it/"]
+};
+const $ = id => document.getElementById(id);
+const lang = navigator.languages.map(l => l.slice(0, 2)).find(l => l === "en" || T[l]) || "en";
+if (T[lang]) {
+  document.documentElement.lang = lang;
+  [$("h").textContent, $("p").textContent, $("f").textContent, $("l").textContent] = T[lang];
+  $("l").href = T[lang][4];
+  document.title = T[lang][0] + " – Limni";
+}
+const station = new URLSearchParams(location.search).get("s") || "";
+$("f").href = "https://www.hydrodaten.admin.ch/" + lang + (/^\d{1,6}$/.test(station)
+  ? "/seen-und-fluesse/" + (lang === "en" ? "stations" : "stationen-und-daten") + "/" + station : "");
+</script>
+</body>
+</html>
