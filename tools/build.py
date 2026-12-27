@@ -4,7 +4,7 @@ from html import escape
 from pathlib import Path
 from urllib.parse import quote
 
-from legal import ADDRESS, APPLE_EULA, APPLE_NAME, COUNTRY, LEGAL, LINKS, MAIL, UPDATED
+from legal import ADDRESS, APPLE_EULA, APPLE_NAME, COUNTRY, LEGAL, LINKS, MAIL, PRIVACY_UPDATED, UPDATED
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://limni.app"
@@ -224,7 +224,7 @@ def legal_page(slug, lang):
 </header>
 <main class="wrap">
 <h1>{escape(title)}</h1>
-<p>{UPDATED[lang]}</p>
+<p>{(PRIVACY_UPDATED if slug == "privacy" else UPDATED)[lang]}</p>
 {body}
 </main>
 <footer class="wrap"><nav class="links">{legal_links(lang)}</nav></footer>
