@@ -2,10 +2,10 @@
 """Writes the page in every language: python3 tools/build.py"""
 from html import escape
 from pathlib import Path
-from urllib.parse import quote
 
 from legal import ADDRESS, APPLE_EULA, APPLE_NAME, COUNTRY, LEGAL, LINKS, MAIL, PRIVACY_UPDATED, UPDATED
 
+TESTFLIGHT = "https://testflight.apple.com/join/Z7G76zCe"
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://limni.app"
 NAMES = {"en": "English", "de": "Deutsch", "fr": "Français", "it": "Italiano"}
@@ -29,11 +29,9 @@ T = {
   w_alt='Home Screen with two Limni widgets for Lauerzersee: a wide one with the chart and a small one with the water level',
   b_cta='Join the beta',
   b_h='Try Limni before everyone else',
-  b_p='Limni is free during the beta. Write to us with the email address of your Apple Account, and we’ll send you an invitation to TestFlight, Apple’s app for beta versions.',
-  b_note='No app for email here? Write to {mail}. We use your address only for the beta. More in the {privacy}.',
+  b_p='Limni is free during the beta. You install it with TestFlight, Apple’s app for beta versions. Open the link on your iPhone.',
+  b_note='Questions or feedback? Write to {mail}. How we handle data in the beta is in the {privacy}.',
   privacy='privacy policy',
-  b_subject='Limni beta',
-  b_body='I’d like to test Limni.\n\nEmail address of my Apple Account: \nLake or river I’m interested in (optional): ',
   marks="Apple Watch, iPhone, TestFlight and watchOS are trademarks of Apple Inc., registered in the U.S. and other countries. iPhone Duo is a trademark of Apple Inc. App Store is a service mark of Apple Inc.",
   works="Limni works on", later="{} or later",
   badge="Limni service status",
@@ -63,11 +61,9 @@ T = {
   w_alt='Home-Bildschirm mit zwei Limni-Widgets für den Lauerzersee: ein breites mit dem Verlauf und ein kleines mit dem Wasserstand',
   b_cta='Beta testen',
   b_h='Teste Limni vor allen anderen',
-  b_p='Während der Beta ist Limni kostenlos. Schreib uns mit der E-Mail-Adresse deines Apple Accounts, und wir schicken dir eine Einladung zu TestFlight, Apples App für Betaversionen.',
-  b_note='Kein E-Mail-Programm auf diesem Gerät? Schreib an {mail}. Wir verwenden deine Adresse nur für die Beta. Mehr dazu in der {privacy}.',
+  b_p='Während der Beta ist Limni kostenlos. Du installierst es mit TestFlight, Apples App für Betaversionen. Öffne den Link auf deinem iPhone.',
+  b_note='Fragen oder Feedback? Schreib an {mail}. Wie wir in der Beta mit Daten umgehen, steht in der {privacy}.',
   privacy='Datenschutzerklärung',
-  b_subject='Limni Beta',
-  b_body='Ich möchte Limni testen.\n\nE-Mail-Adresse meines Apple Accounts: \nSee oder Fluss, der mich interessiert (optional): ',
   marks="Apple Watch, iPhone, TestFlight und watchOS sind Marken von Apple Inc., eingetragen in den USA und anderen Ländern. iPhone Duo ist eine Marke von Apple Inc. App Store ist eine Dienstleistungsmarke von Apple Inc.",
   works="Limni läuft auf", later="{} oder neuer",
   badge="Status des Limni-Dienstes",
@@ -97,11 +93,9 @@ T = {
   w_alt='Écran d’accueil avec deux widgets Limni pour le Lauerzersee : un large avec le graphique et un petit avec le niveau de l’eau',
   b_cta='Tester la bêta',
   b_h='Essayez Limni avant tout le monde',
-  b_p='Limni est gratuite pendant la bêta. Écrivez-nous avec l’adresse e-mail de votre compte Apple et nous vous enverrons une invitation à TestFlight, l’app d’Apple pour les versions bêta.',
-  b_note='Pas d’app e-mail sur cet appareil ? Écrivez à {mail}. Nous utilisons votre adresse uniquement pour la bêta. Plus de détails dans la {privacy}.',
+  b_p='Limni est gratuite pendant la bêta. Vous l’installez avec TestFlight, l’app d’Apple pour les versions bêta. Ouvrez le lien sur votre iPhone.',
+  b_note='Des questions ou des remarques ? Écrivez à {mail}. Le traitement des données pendant la bêta est décrit dans la {privacy}.',
   privacy='politique de confidentialité',
-  b_subject='Bêta Limni',
-  b_body='J’aimerais tester Limni.\n\nAdresse e-mail de mon compte Apple : \nLac ou cours d’eau qui m’intéresse (facultatif) : ',
   marks="Apple Watch, iPhone, TestFlight et watchOS sont des marques d’Apple Inc., déposées aux États-Unis et dans d’autres pays. iPhone Duo est une marque d’Apple Inc. App Store est une marque de service d’Apple Inc.",
   works="Appareils compatibles avec Limni", later="{} ou version ultérieure",
   badge="État du service Limni",
@@ -131,11 +125,9 @@ T = {
   w_alt='Schermata Home con due widget Limni per il Lauerzersee: uno largo con il grafico e uno piccolo con il livello dell’acqua',
   b_cta='Prova la beta',
   b_h='Prova Limni prima di tutti',
-  b_p='Durante la beta Limni è gratuita. Scrivici con l’indirizzo e-mail del tuo Apple Account e ti invieremo un invito a TestFlight, l’app di Apple per le versioni beta.',
-  b_note='Nessuna app e-mail su questo dispositivo? Scrivi a {mail}. Usiamo il tuo indirizzo solo per la beta. Maggiori dettagli nell’{privacy}.',
+  b_p='Durante la beta Limni è gratuita. La installi con TestFlight, l’app di Apple per le versioni beta. Apri il link sul tuo iPhone.',
+  b_note='Domande o commenti? Scrivi a {mail}. Come trattiamo i dati nella beta è spiegato nell’{privacy}.',
   privacy='informativa sulla privacy',
-  b_subject='Beta Limni',
-  b_body='Vorrei provare Limni.\n\nIndirizzo e-mail del mio Apple Account: \nLago o fiume che mi interessa (facoltativo): ',
   marks="Apple Watch, iPhone, TestFlight e watchOS sono marchi di Apple Inc., registrati negli Stati Uniti e in altri Paesi. iPhone Duo è un marchio di Apple Inc. App Store è un marchio di servizio di Apple Inc.",
   works="Dispositivi compatibili con Limni", later="{} o versioni successive",
   badge="Stato del servizio Limni",
@@ -237,7 +229,6 @@ def page(lang):
     alternates = "\n".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{path(l)}">' for l in T)
     langs = "".join(language_link(l, l == lang) for l in T)
     note = e(t["b_note"]).replace("{mail}", f'<a href="mailto:{MAIL}">{MAIL}</a>').replace("{privacy}", f'<a href="{path(lang, "privacy")}">{e(t["privacy"])}</a>')
-    signup = e(f'mailto:{MAIL}?subject={quote(t["b_subject"])}&body={quote(t["b_body"].replace(chr(10), chr(13) + chr(10)))}')
     items = "\n".join(f"<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>" for a, b in t["items"])
     return f'''<!DOCTYPE html>
 <html lang="{lang}">
@@ -273,7 +264,7 @@ def page(lang):
 <h1>{e(t["h1"])}</h1>
 <p class="lead">{e(t["lead"])}</p>
 <p class="status">{e(t["status"])}<span>{e(t["status2"])}</span></p>
-<a class="button" href="#beta">{e(t["b_cta"])}</a>
+<a class="button" href="{TESTFLIGHT}">{e(t["b_cta"])}</a>
 </div>
 {phone("station", lang, t["station_alt"], True)}
 </main>
@@ -316,7 +307,7 @@ def page(lang):
 <ul class="works" aria-label="{e(t["works"])}">
 {works(t)}
 </ul>
-<a class="button" href="{signup}">{e(t["b_cta"])}</a>
+<a class="button" href="{TESTFLIGHT}">{e(t["b_cta"])}</a>
 <p class="note">{note}</p>
 </section>
 <footer class="wrap">
