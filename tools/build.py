@@ -185,8 +185,10 @@ def screen(kind, lang, width, height):
     return (f'<div class="device {name}"><picture>{dark}<img src="/assets/{kind}-{lang}.webp" '
             f'width="{width}" height="{height}" alt="" loading="lazy"></picture></div>')
 
-SOCIAL = "".join(f' <a rel="me" href="{url}">{name}</a>' for name, url in (
-    ("Bluesky", "https://bsky.app/profile/limniapp.bsky.social"), ("X", "https://x.com/limniapp")))
+# Font Awesome replaces each <i> with the icon. Until then, or if it is blocked, style.css shows the name.
+SOCIAL = ' <span class="socials">' + "".join(f'<a class="social" rel="me" href="{url}" aria-label="{name}"><i class="fa-brands {icon}" data-name="{name}" aria-hidden="true"></i></a>' for name, icon, url in (
+    ("Bluesky", "fa-bluesky", "https://bsky.app/profile/limniapp.bsky.social"), ("X", "fa-x-twitter", "https://x.com/limniapp"))) + "</span>"
+KIT = '<script src="https://kit.fontawesome.com/23d7a90f48.js" crossorigin="anonymous" defer></script>'
 
 def legal_links(lang):
     return " ".join(f'<a href="{path(lang, slug)}">{escape(name)}</a>' for slug, name in zip(LEGAL, LINKS[lang]))
@@ -214,6 +216,7 @@ def legal_page(slug, lang):
 <link rel="icon" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/style.css">
+{KIT}
 </head>
 <body class="legal">
 <header class="wrap">
@@ -257,6 +260,7 @@ def page(lang):
 <link rel="icon" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/style.css">
+{KIT}
 </head>
 <body>
 <div class="above">

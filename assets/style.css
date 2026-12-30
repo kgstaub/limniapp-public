@@ -108,6 +108,11 @@ h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 720; }
 
 .links { display: flex; flex-wrap: wrap; column-gap: 28px; margin-top: 20px; }
 .links a { min-height: 44px; display: inline-flex; align-items: center; }
+.socials { display: inline-flex; gap: 8px; margin-inline: -10px; }
+.links .social { min-width: 44px; justify-content: center; font-size: 1.375rem; text-decoration: none; }
+.links .social:hover { color: var(--foam); }
+.legal .links .social:hover { color: var(--ink); }
+.social i::after { content: attr(data-name); font: 400 1rem/1.55 -apple-system, BlinkMacSystemFont, sans-serif; padding-inline: 10px; }
 
 .badge { display: block; margin-top: 16px; border: 0; }
 
