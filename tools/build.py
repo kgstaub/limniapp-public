@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Writes the page in every language: python3 tools/build.py"""
+import re
 from html import escape
 from pathlib import Path
 
@@ -186,9 +187,16 @@ def screen(kind, lang, width, height):
             f'width="{width}" height="{height}" alt="" loading="lazy"></picture></div>')
 
 # Font Awesome replaces each <i> with the icon. Until then, or if it is blocked, style.css shows the name.
-SOCIAL = ' <span class="socials">' + "".join(f'<a class="social" rel="me" href="{url}" aria-label="{name}"><i class="fa-brands {icon}" data-name="{name}" aria-hidden="true"></i></a>' for name, icon, url in (
+SOCIAL = ' <span class="socials">' + "".join(f'<a class="social" rel="me noopener" href="{url}" aria-label="{name}"><i class="fa-brands {icon}" data-name="{name}" aria-hidden="true"></i></a>' for name, icon, url in (
     ("Bluesky", "fa-bluesky", "https://bsky.app/profile/limniapp.bsky.social"), ("X", "fa-x-twitter", "https://x.com/limniapp"))) + "</span>"
 KIT = '<script src="https://kit.fontawesome.com/23d7a90f48.js" crossorigin="anonymous" defer></script>'
+
+def new_tab(html):
+    """Links that leave limni.app open in a new tab."""
+    def change(match):
+        tag = match[0] if " rel=" in match[0] else match[0][:-1] + ' rel="noopener">'
+        return tag[:-1] + ' target="_blank">'
+    return re.sub(r'<a [^>]*href="https?://[^>]*>', change, html)
 
 def legal_links(lang):
     return " ".join(f'<a href="{path(lang, slug)}">{escape(name)}</a>' for slug, name in zip(LEGAL, LINKS[lang]))
@@ -340,8 +348,8 @@ def page(lang):
 for lang in T:
     out = ROOT / path(lang).strip("/") / "index.html"
     out.parent.mkdir(exist_ok=True)
-    out.write_text(page(lang), encoding="utf-8")
+    out.write_text(new_tab(page(lang)), encoding="utf-8")
     for slug in LEGAL:
         out = ROOT / path(lang, slug).strip("/") / "index.html"
         out.parent.mkdir(exist_ok=True)
-        out.write_text(legal_page(slug, lang), encoding="utf-8")
+        out.write_text(new_tab(legal_page(slug, lang)), encoding="utf-8")
