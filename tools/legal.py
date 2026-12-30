@@ -3,7 +3,7 @@ sections of (heading, paragraphs). {mail} becomes the contact link,
 {address} the name and postal address."""
 
 MAIL = "info@limni.app"
-ADDRESS = ["Kenneth Staub", "Nidermatt 23B", "6424 Lauerz"]
+ADDRESS = ["Kenneth Staub", "Niedermatt 23B", "6424 Lauerz"]
 COUNTRY = {"en": "Switzerland", "de": "Schweiz", "fr": "Suisse", "it": "Svizzera"}
 UPDATED = {"en": "Last updated: 23 December 2026", "de": "Stand: 23. Dezember 2026",
            "fr": "Dernière mise à jour : 23 décembre 2026", "it": "Ultimo aggiornamento: 23 dicembre 2026"}
