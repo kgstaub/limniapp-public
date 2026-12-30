@@ -112,7 +112,7 @@ h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 720; }
 .links .social { min-width: 44px; justify-content: center; font-size: 1.375rem; text-decoration: none; }
 .links .social:hover { color: var(--foam); }
 .legal .links .social:hover { color: var(--ink); }
-.social i::after { content: attr(data-name); font: 400 1rem/1.55 -apple-system, BlinkMacSystemFont, sans-serif; padding-inline: 10px; }
+.social svg { overflow: visible; }
 
 .badge { display: block; margin-top: 16px; border: 0; }
 
